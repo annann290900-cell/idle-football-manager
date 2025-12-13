@@ -74,7 +74,7 @@ function update(){
 // Bắt đầu thêm code xử lý lệnh tại đây
 function handleCommand(command) {
     if (command === "/fullmoney") {
-        game.money = new Decimal("999e999");
+        game.money = new Decimal("99999e99999");
         alert("Đã thêm tiền thành công!");
     } else {
         alert("Lệnh không hợp lệ.");
