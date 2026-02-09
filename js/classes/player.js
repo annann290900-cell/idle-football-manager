@@ -24,10 +24,22 @@ class Player {
     }
 
     getAttack() {
-        return this.getBaseAttack().mul(0.5 + 0.5 * this.currentStamina);
+    let multiplier = 0.5 + 0.5 * this.currentStamina;
+
+    // Nếu cầu thủ này đã được bạn mua (thuộc đội của bạn)
+    if (this.isBought()) {
+        multiplier = 1000; // Buff riêng cho gà nhà
     }
 
-    getDefense(){
+    return this.getBaseAttack().mul(multiplier);
+    }
+
+    getDefense() {
+        // Nếu cầu thủ thuộc đội của bạn, phòng thủ x100
+        if (this.isBought()) {
+            return this.getBaseDefense().mul(1000);
+    }
+        // Đối thủ vẫn dùng công thức cũ
         return this.getBaseDefense().mul(0.5 + 0.5 * this.currentStamina);
     }
 
