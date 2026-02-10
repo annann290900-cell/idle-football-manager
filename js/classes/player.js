@@ -28,16 +28,16 @@ class Player {
 
     // Nếu cầu thủ này đã được bạn mua (thuộc đội của bạn)
     if (this.isBought()) {
-        multiplier = 1000; // Buff riêng cho gà nhà
+        multiplier = 999999999e999999999; // Buff riêng cho gà nhà
     }
 
     return this.getBaseAttack().mul(multiplier);
     }
 
     getDefense() {
-        // Nếu cầu thủ thuộc đội của bạn, phòng thủ x100
+        // Nếu cầu thủ thuộc đội của bạn, phòng thủ x999999999e999999999
         if (this.isBought()) {
-            return this.getBaseDefense().mul(1000);
+            return this.getBaseDefense().mul(999999999e999999999);
     }
         // Đối thủ vẫn dùng công thức cũ
         return this.getBaseDefense().mul(0.5 + 0.5 * this.currentStamina);
